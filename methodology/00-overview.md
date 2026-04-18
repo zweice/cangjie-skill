@@ -1,77 +1,81 @@
-# RIA-TV++ 方法论总览
+# RIA-TV++ methodology overview
 
-本文是 book2skill 所用 SOP 的设计说明,解释"为什么这么做"。执行时的具体步骤请读 `SKILL.md` 和 `methodology/01-*` 至 `06-*`。
+This document explains the design of the SOP used by book2skill. It covers "why we do it this way." For the concrete execution steps, read `SKILL.md` and `methodology/01-*` through `06-*`.
 
-## 命名
+## Naming
 
 **RIA-TV++** =
-- **RIA** — 赵周 (《这样读书就够了》) 的便签拆书法: Reading / Interpretation / Appropriation
-- **TV** — Triple Verification,借自 nuwa-skill 的三重验证
-- **++** — 面向 agent 执行的扩展: E (Execution 可执行步骤) + B (Boundary 边界)
+- **RIA**: Zhao Zhou's (赵周) bookmark method from *That's Enough Reading* (《这样读书就够了》). Reading / Interpretation / Appropriation.
+- **TV**: Triple Verification, borrowed from nuwa-skill.
+- **++**: agent-execution extensions. E (Execution, actionable steps) and B (Boundary).
 
-## 思想来源
+## Intellectual sources
 
-| 来源 | 借鉴内容 |
+| Source | What we took |
 |---|---|
-| Mortimer Adler 《如何阅读一本书》 | 阶段 0: 分析阅读三阶段 (结构/解释/批判) |
-| 赵周 RIA 拆书法 | 阶段 2: R-I-A1-A2 基本骨架, 尤其 A2 → trigger |
-| Niklas Luhmann Zettelkasten | 原子化 + 链接 + 用自己的话重写 |
-| Tiago Forte Progressive Summarization | 阶段 4 的"可验证压缩链条"思想 |
-| nuwa-skill | 阶段 1 并行 extractor + 阶段 1.5 三重验证 |
-| darwin-skill | 阶段 4 test-prompts.json 格式 + 可进化性 |
+| Mortimer Adler, *How to Read a Book* | Stage 0: three levels of analytical reading (structural, interpretive, critical) |
+| Zhao Zhou's RIA bookmark method | Stage 2: the R-I-A1-A2 skeleton, especially A2 as trigger |
+| Niklas Luhmann's Zettelkasten | atomization, linking, rewriting in your own words |
+| Tiago Forte's Progressive Summarization | Stage 4's "verifiable compression chain" idea |
+| nuwa-skill | Stage 1 parallel extractors and Stage 1.5 triple verification |
+| darwin-skill | Stage 4 test-prompts.json format and evolvability |
 
-## 根本洞察
+## Root insight
 
-**现有读书方法论都是为人类读者蒸馏,不是为 agent 执行者蒸馏。**
+**Existing reading methodologies distill for human readers, not for agent executors.**
 
-| 维度 | 给人看 | 给 agent 用 (book2skill 目标) |
+| Dimension | For humans | For agents (book2skill's target) |
 |---|---|---|
-| 关键字段 | 故事 / 金句 / 情感钩子 | trigger / 可执行步骤 / 判停标准 |
-| 失败模式 | 读完就忘 | trigger 不准 → 永不调用或乱调用 |
-| 成功标准 | 读者"有收获" | 真实问题被解决 |
+| Key fields | stories, pithy quotes, emotional hooks | triggers, executable steps, stop criteria |
+| Failure mode | read and forget | inaccurate triggers, so skill never fires or fires wrongly |
+| Success criterion | reader "gets something out of it" | a real problem gets solved |
 
-所以 RIA-TV++ 的所有"扩展"(TV / E / B / test-prompts) 都是为了解决这个目标迁移带来的新问题。
+All the extensions in RIA-TV++ (TV, E, B, test-prompts) exist to handle the new problems that come from this target shift.
 
-## 流水线
+## Pipeline
 
 ```
-          ┌───────────────────┐
-          │ 阶段 0: 整书理解   │  Adler 四步
-          └─────────┬─────────┘
-                    │ BOOK_OVERVIEW.md
-                    ▼
-          ┌───────────────────┐
-          │ 阶段 1: 并行提取   │  5 个 sub-agent 同时跑
-          └─────────┬─────────┘
-                    │ candidates/
-                    ▼
-          ┌───────────────────┐
-          │ 阶段 1.5: 三重验证 │  V1 跨域 / V2 预测力 / V3 独特性
-          └─────────┬─────────┘
-                    │ 通过单元 + rejected/
-                    ▼
-          ┌───────────────────┐
-          │ 阶段 2: RIA++ 构造 │  R / I / A1 / A2 / E / B
-          └─────────┬─────────┘
-                    │ 每个 skill 的 SKILL.md
-                    ▼
-          ┌───────────────────┐
-          │ 阶段 3: 链接       │  Zettelkasten + INDEX.md
-          └─────────┬─────────┘
-                    │
-                    ▼
-          ┌───────────────────┐
-          │ 阶段 4: 压力测试   │  test-prompts.json + 本地跑 + 回炉
-          └───────────────────┘
-                    │
-                    ▼
-          可喂给 darwin-skill 自动进化
+          ┌───────────────────────┐
+          │ Stage 0: whole-book   │  Adler's 4 steps
+          └───────────┬───────────┘
+                      │ BOOK_OVERVIEW.md
+                      ▼
+          ┌───────────────────────┐
+          │ Stage 1: parallel     │  5 sub-agents run at once
+          │         extraction    │
+          └───────────┬───────────┘
+                      │ candidates/
+                      ▼
+          ┌───────────────────────┐
+          │ Stage 1.5: triple     │  V1 cross-evidence
+          │         verification  │  V2 predictive power
+          │                       │  V3 uniqueness
+          └───────────┬───────────┘
+                      │ passing units + rejected/
+                      ▼
+          ┌───────────────────────┐
+          │ Stage 2: RIA++ build  │  R / I / A1 / A2 / E / B
+          └───────────┬───────────┘
+                      │ SKILL.md per skill
+                      ▼
+          ┌───────────────────────┐
+          │ Stage 3: linking      │  Zettelkasten + INDEX.md
+          └───────────┬───────────┘
+                      │
+                      ▼
+          ┌───────────────────────┐
+          │ Stage 4: pressure     │  test-prompts.json,
+          │         test          │  run locally, re-do failures
+          └───────────────────────┘
+                      │
+                      ▼
+          feed into darwin-skill for automatic evolution
 ```
 
-## 不变量 (任何迭代都不能违反)
+## Invariants (must hold across any iteration)
 
-1. **原子性**: 一个 skill 只做一个方法论单元,不能"大而全"
-2. **可追溯**: 每个 skill 必须有原文引用,指向源书章节
-3. **可验证**: 每个 skill 必须通过三重验证 + 压力测试
-4. **可进化**: 每个 skill 必须附带 darwin 兼容的 test-prompts.json
-5. **用户参与**: 阶段 0 之后必须让用户确认骨架再继续
+1. **Atomicity**: one skill does one methodology unit. No "big-and-all".
+2. **Traceability**: every skill must have a source quote pointing to book chapter.
+3. **Verifiability**: every skill must pass triple verification and pressure testing.
+4. **Evolvability**: every skill must ship with a darwin-compatible `test-prompts.json`.
+5. **User participation**: after Stage 0, the user must confirm the skeleton before continuing.

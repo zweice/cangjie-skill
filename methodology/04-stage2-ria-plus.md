@@ -1,86 +1,86 @@
-# 阶段 2 — RIA++ 构造 skill
+# Stage 2: RIA++ skill construction
 
-## 目标
+## Goal
 
-把阶段 1.5 通过的每个方法论单元,构造成一个符合 Claude Code skill 规范的 SKILL.md。
+For every methodology unit that passed Stage 1.5, construct a SKILL.md that conforms to the Claude Code skill spec.
 
-使用模板: `templates/SKILL.md.template`
+Template: `templates/SKILL.md.template`
 
-## RIA++ 六段
+## The six RIA++ sections
 
-### R — Reading (原文)
+### R: Reading (original text)
 
-- 直接引用 ≤150 字
-- 必须标注出处 (章节 / 页码 / 段落标识)
-- 若原书是英文,引用英文原文 + 你自己翻译的中文,**不要用现成译本** (避免译者版权 + 译本可能失真)
+- Direct quote, ≤ 150 characters.
+- Must carry source location (chapter, page, paragraph marker).
+- If the source is English, quote the English original plus your own Chinese translation. **Do not use an existing translation** (translator copyright, and translations can drift).
 
-### I — Interpretation (自述)
+### I: Interpretation (your own words)
 
-- 用**你自己的话**重写方法论的核心骨架
-- 5–15 行
-- 检查: 读完这段,一个没读过原书的人能否理解这个方法论在做什么? 若不能,重写。
-- 禁止: 照搬原文句子 / 堆砌修辞
+- Rewrite the core skeleton of the methodology in **your own words**.
+- 5 to 15 lines.
+- Check: after reading this, can a person who has never read the book understand what this methodology does? If not, rewrite.
+- Forbidden: copying the author's sentences verbatim; piling on rhetorical flourishes.
 
-### A1 — Past Application (书中案例)
+### A1: Past Application (cases from the book)
 
-- 作者在书中**亲自**用这个方法论处理过的具体案例
-- 至少 1 条,≤3 条
-- 每条要点明: 遇到什么问题 → 怎么用这个方法论 → 得出什么结论 → 实际结果如何
+- The specific cases in which the author **personally** used this methodology.
+- At least 1, at most 3.
+- Each one must state: what problem was encountered, how the methodology was applied, what conclusion was reached, what the actual outcome was.
 
-这一段的作用是让 skill 在被调用时,agent 有具体的类比素材可用。
+The purpose of this section is to give the agent concrete analogical material to use when the skill is invoked.
 
-### A2 — Future Trigger ★ (最关键)
+### A2: Future Trigger ★ (most critical)
 
-**这决定了 skill 是否真的会被用起来。**
+**This determines whether the skill actually gets used.**
 
-必须明确:
-1. **用户会在什么情境下遇到这类问题?** (场景描述, 3–5 条)
-2. **这些情境的语言信号是什么?** (用户会说什么样的话)
-3. **和哪些相邻 skill 不同?** (避免和其他 skill 互相抢调用)
+Must specify:
+1. **What situations put the user in need of this?** (3 to 5 scenario descriptions.)
+2. **What language signals do those situations produce?** (What does the user actually say?)
+3. **How is this different from neighboring skills?** (Avoid trigger conflicts.)
 
-A2 的产出直接写入 skill frontmatter 的 `description` 字段 — Claude 据此决定是否激活 skill。
+A2's output goes directly into the skill frontmatter's `description` field. Claude uses it to decide whether to activate the skill.
 
-**好的 A2 示例** (来自"逆向思维" skill):
-> 用户在纠结一个决策、列举正面理由却理不出头绪时;或在问"怎么做 X 才能成功"时;不适用于纯信息查询类问题。
+**Good A2 example** (from the "inversion thinking" skill):
+> When the user is stuck on a decision and keeps listing pros but can't reach clarity; or when the user asks "how do I do X successfully?". Not applicable to pure information-lookup questions.
 
-**坏的 A2 示例**:
-> 用户需要思考时。 ← 太宽泛,会误激活
+**Bad A2 example**:
+> When the user needs to think. ← too broad, will mis-fire.
 
-### E — Execution (可执行步骤)
+### E: Execution (actionable steps)
 
-- 把方法论转成 1-2-3 步骤
-- 每一步有**可判断的完成标准**
-- 如果有判停点 (step 2 之后若 X 则跳到 step 5),显式写出
+- Convert the methodology into 1-2-3 steps.
+- Each step has a **verifiable completion criterion**.
+- If there are stop points (after step 2, if X then jump to step 5), state them explicitly.
 
-E 的作用是让 agent 在调用这个 skill 时有明确的执行路径,不是"自由发挥"。
+E ensures the agent invoking the skill has a clear execution path, not "free-form riffing".
 
-### B — Boundary (边界)
+### B: Boundary
 
-- 什么时候**不要**使用这个 skill (反场景)
-- 作者在书里警告过的失败模式
-- 来自阶段 0 批判阶段的作者盲点
-- 与之相邻但容易混淆的其他方法论
+- When should you **not** use this skill (negative scenarios)?
+- Failure modes the author warned about.
+- Author blind spots from the Stage-0 critical analysis.
+- Neighboring methodologies that are easily confused with this one.
 
-B 的作用是**防止乱调用**。没有 B 的 skill,会在不该用的时候被用,反而帮倒忙。
+B **prevents misfires**. A skill without B will fire when it shouldn't and make things worse.
 
-## Frontmatter 设计
+## Frontmatter design
 
 ```yaml
 ---
-name: <skill-slug>                    # kebab-case, 唯一
-description: |                        # A2 的浓缩版, ≤300 字
-  <何时用 + 何时不用 + 关键 trigger>
-source_book: 《穷查理宝典》 查理·芒格
-source_chapter: 第三讲
+name: <skill-slug>                       # kebab-case, unique
+description: |                           # condensed A2, ≤ 300 chars
+  <when to use + when not to + key trigger>
+source_book: Poor Charlie's Almanack (《穷查理宝典》), Charlie Munger
+source_chapter: Lecture 3
 tags: [decision, mental-model, cognitive-bias]
-related_skills: []                    # 阶段 3 填充
+related_skills: []                       # filled in Stage 3
 ---
 ```
 
-## 常见失败模式
+## Common failure modes
 
-1. **I 段写成书摘** — 如果读起来像"本章作者说了 X",你在抄书不是在解释。重写。
-2. **A2 太宽** — "需要决策时" 这种 trigger 永远不会被精准调用。必须给出**可识别的语言信号**。
-3. **E 段只有哲学没有动作** — "保持客观" 不是 step,"列出 3 个最不希望发生的结果" 才是。
-4. **缺 B 段** — 没边界的 skill 会被过度调用,最终用户失望。
-5. **从 I 直接跳到 E,跳过 A1** — 丢失了"作者亲自用过"的证据,skill 失去权威性。
+1. **I reads like a summary**: if it reads like "the author says X", you're copying, not explaining. Rewrite.
+2. **A2 too broad**: "when the user needs to decide" will never trigger precisely. You must give **recognizable language signals**.
+3. **E is philosophy, not actions**: "stay objective" is not a step. "List 3 outcomes you most want to avoid" is a step.
+4. **No B section**: unbounded skills get over-called, and the user ends up disappointed.
+5. **Jumping from I straight to E, skipping A1**: you lose the "author used this personally" evidence. The skill loses authority.

@@ -1,57 +1,57 @@
-# 阶段 0 — 整书理解 (Adler 分析阅读)
+# Stage 0: whole-book comprehension (Adler analytical reading)
 
-## 目标
+## Goal
 
-在动手拆书之前,先**真正读懂这本书**。没有这一步,拆出来的 skill 只是一堆金句集,会带上作者的盲点却不自知。
+Before you start distilling, **actually understand the book**. Skip this step and the skills you extract will just be a pile of quotes, carrying the author's blind spots without knowing it.
 
-产出: `books/<slug>/BOOK_OVERVIEW.md` (按 `templates/BOOK_OVERVIEW.md.template` 填充)。
+Output: `books/<slug>/BOOK_OVERVIEW.md` (filled from `templates/BOOK_OVERVIEW.md.template`).
 
-## 四步 (前三步来自 Adler, 第四步是本 skill 新增)
+## Four steps (first three from Adler, fourth is new here)
 
-### 步骤 1 — 结构 (Structural)
+### Step 1: structural
 
-识别书的"骨架",回答:
+Identify the book's "skeleton" by answering:
 
-- **这本书属于什么类型?** (方法论 / 传记 / 哲学 / 实操手册 / ...)
-- **它的主旨用一句话说是什么?** — 必须真的能压缩到一句
-- **它的主要部分如何组合成一个整体?** — 列出 3–7 个一级论点并标出它们的关系 (并列 / 递进 / 对比 / 反驳)
-- **作者试图解决的核心问题是什么?**
+- **What kind of book is this?** (methodology, biography, philosophy, practical manual, ...)
+- **What is the gist in one sentence?** It must actually compress to one sentence.
+- **How do the main parts combine into a whole?** List 3 to 7 top-level claims and mark the relationship between them (parallel, progressive, contrast, rebuttal).
+- **What core problem is the author trying to solve?**
 
-### 步骤 2 — 解释 (Interpretive)
+### Step 2: interpretive
 
-- **关键术语**: 列出作者反复使用、有特定含义的概念词,给每个词写一句"作者本人的用法"定义 (不是字典定义)
-- **核心命题**: 用你自己的话重述作者的 5–15 个核心主张
-- **论证链**: 这些主张之间是怎么推导的? 作者用什么证据支撑?
+- **Key terms**: list the concept words the author uses repeatedly with specific meaning. For each, write a one-sentence "author's usage" definition (not the dictionary meaning).
+- **Core propositions**: restate the author's 5 to 15 main claims in your own words.
+- **Argument chain**: how do those claims derive from each other? What evidence does the author use?
 
-### 步骤 3 — 批判 (Critical) ★ 最容易被跳过也最重要
+### Step 3: critical ★ most often skipped, most important
 
-Adler 原话: "在没有找出论证中的错误之前,你不能不同意作者。" 反过来: **在找出作者的局限之前,你也不能完全同意。**
+Adler's words: "Until you have found the flaw in his argument, you cannot disagree with the author." The inverse also holds: **until you have found his limits, you cannot fully agree.**
 
-必须回答:
-- **作者的时代局限**: 这本书写于什么时期? 哪些前提可能已经不成立?
-- **作者的立场盲点**: 作者的身份 / 行业 / 文化背景让他忽略了什么?
-- **未被证明的假设**: 作者把什么当成了不言自明但其实需要论证的东西?
-- **反对意见**: 如果有人要反驳这本书,最强的论点会是什么?
+You must answer:
+- **Temporal limits**: when was the book written? Which premises may no longer hold?
+- **Positional blind spots**: what does the author's identity, industry, or cultural background cause him to overlook?
+- **Unproven assumptions**: what is he treating as self-evident that actually needs an argument?
+- **Counter-argument**: if someone were to rebut this book, what would the strongest counter be?
 
-这一步的产出会直接成为每个 skill 的 **Boundary (B)** 字段来源。
+The output of this step feeds directly into the **Boundary (B)** field of every skill.
 
-### 步骤 4 — 应用潜力 (Applicability, 本 skill 新增)
+### Step 4: applicability (new in this SOP)
 
-- **哪些内容可以 skill 化?** — 框架 / 清单 / 原则 / 决策程序
-- **哪些内容不适合 skill 化?** — 纯史料 / 纯故事 / 纯情感 (但可作为其他 skill 的 example)
-- **预估 skill 数量**: 给一个粗略区间 (不要硬凑)
-- **预估优先级**: 从"最能赋能普通人"的角度给候选 skill 排序
+- **What content can be skill-ified?** Frameworks, checklists, principles, decision procedures.
+- **What content should NOT be skill-ified?** Pure historical material, pure stories, pure emotion (can still live inside other skills as an example).
+- **Estimated skill count**: a rough range. Don't force-fit numbers.
+- **Estimated priority**: rank candidates by "which would empower an ordinary person most".
 
-## 质量门 (进入阶段 1 之前必须满足)
+## Quality gate (must hold before entering Stage 1)
 
-- [ ] 主旨能用一句话说清
-- [ ] 骨架列出 3–7 个一级论点
-- [ ] 关键术语词典有 ≥5 条
-- [ ] 批判阶段至少列出 3 条作者局限 (这一步没做到位就不能继续)
-- [ ] 已向用户展示 BOOK_OVERVIEW.md 并得到确认
+- [ ] Gist compresses to one sentence.
+- [ ] Skeleton lists 3 to 7 top-level claims.
+- [ ] Key terms dictionary has ≥ 5 entries.
+- [ ] Critical step lists at least 3 author limits. If this is weak, you cannot proceed.
+- [ ] BOOK_OVERVIEW.md has been shown to the user and confirmed.
 
-## 常见失败模式
+## Common failure modes
 
-1. **跳过批判阶段** — 导致 skill 把作者的偏见当真理
-2. **骨架不是"作者的骨架",而是自己的想法** — 注意你在写摘要还是在写读后感
-3. **术语定义用字典 / 常识而非作者的特定用法** — 作者用"能力圈"和字典用"能力圈"不是一回事
+1. **Skipping the critical step**: skills end up treating the author's bias as truth.
+2. **Writing your own ideas instead of the author's skeleton**: check whether you're summarizing or writing a reaction piece.
+3. **Defining terms by dictionary or common usage, not by the author's specific usage**: the author's "circle of competence" is not the dictionary's "circle of competence".
