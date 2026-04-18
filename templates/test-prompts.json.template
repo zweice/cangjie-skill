@@ -1,52 +1,52 @@
 {
   "skill": "{{skill-slug}}",
   "version": "0.1.0",
-  "source_book": "{{BOOK_TITLE}} — {{AUTHOR}}",
+  "source_book": "{{BOOK_TITLE}} - {{AUTHOR}}",
   "darwin_compatible": true,
   "test_cases": [
     {
       "id": "should-trigger-01",
       "type": "should_trigger",
-      "prompt": "{{用户的典型话语 1 — 正面场景}}",
-      "expected_behavior": "应激活 {{skill-slug}}, 并 {{期望的具体动作}}",
-      "notes": "{{为什么这是正面场景}}"
+      "prompt": "{{Typical user phrasing 1, positive scenario}}",
+      "expected_behavior": "Should activate {{skill-slug}} and {{expected specific action}}.",
+      "notes": "{{Why this is a positive scenario}}"
     },
     {
       "id": "should-trigger-02",
       "type": "should_trigger",
-      "prompt": "{{用户的典型话语 2}}",
+      "prompt": "{{Typical user phrasing 2}}",
       "expected_behavior": "...",
       "notes": "..."
     },
     {
       "id": "should-trigger-03",
       "type": "should_trigger",
-      "prompt": "{{用户的典型话语 3}}",
+      "prompt": "{{Typical user phrasing 3}}",
       "expected_behavior": "...",
       "notes": "..."
     },
     {
       "id": "should-not-trigger-01",
       "type": "should_not_trigger",
-      "prompt": "{{诱饵 1 — 看似相关但实际不该调用}}",
-      "expected_behavior": "不应激活本 skill, 因为 {{理由}}",
-      "notes": "诱饵: {{这是什么类型的诱饵}}"
+      "prompt": "{{Decoy 1: looks related but should not invoke}}",
+      "expected_behavior": "Should NOT activate this skill because {{reason}}.",
+      "notes": "Decoy: {{what type of decoy this is}}"
     },
     {
       "id": "should-not-trigger-02",
       "type": "should_not_trigger",
-      "prompt": "{{诱饵 2 — 另一种不该调用的情况}}",
+      "prompt": "{{Decoy 2: a different case that should not invoke}}",
       "expected_behavior": "...",
       "notes": "..."
     },
     {
       "id": "edge-01",
       "type": "edge_case",
-      "prompt": "{{边界模糊场景}}",
-      "expected_behavior": "{{期望的合理判断 — 可能是调用, 可能是不调用, 但要说清为什么}}",
-      "notes": "边界: {{为什么这是边界}}"
+      "prompt": "{{Ambiguous boundary scenario}}",
+      "expected_behavior": "{{Expected reasonable judgment: may invoke or not, but state why.}}",
+      "notes": "Boundary: {{why this is a boundary}}"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+  "notes": "At least 3 should_trigger + 2 should_not_trigger + 1 edge_case. All should_not_trigger cases MUST pass (decoy tolerance is zero)."
 }

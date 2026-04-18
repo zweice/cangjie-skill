@@ -1,31 +1,31 @@
-# {{BOOK_TITLE}} — Skill Index
+# {{BOOK_TITLE}}: Skill Index
 
-> 本书由 book2skill 蒸馏, 共产出 **{{N}}** 个 skills。
-> 处理时间: {{DATE}}
+> This book was distilled by book2skill, producing **{{N}}** skills.
+> Processed: {{DATE}}
 
-## 关于这本书
+## About this book
 
-- **作者**: {{AUTHOR}}
-- **出版年**: {{YEAR}}
-- **一句话主旨**: {{ONE_LINE_THEME}}
-- **整书理解**: 见 [BOOK_OVERVIEW.md](./BOOK_OVERVIEW.md)
-
----
-
-## Skill 列表 (按主题分组)
-
-### {{主题 1}}
-
-- [`{{skill-slug-1}}`](./{{skill-slug-1}}/SKILL.md) — {{一句话描述}}
-- [`{{skill-slug-2}}`](./{{skill-slug-2}}/SKILL.md) — {{一句话描述}}
-
-### {{主题 2}}
-
-- [`{{skill-slug-3}}`](./{{skill-slug-3}}/SKILL.md) — {{一句话描述}}
+- **Author**: {{AUTHOR}}
+- **Year**: {{YEAR}}
+- **One-sentence gist**: {{ONE_LINE_THEME}}
+- **Whole-book comprehension**: see [BOOK_OVERVIEW.md](./BOOK_OVERVIEW.md)
 
 ---
 
-## 引用图
+## Skills, grouped by theme
+
+### {{Theme 1}}
+
+- [`{{skill-slug-1}}`](./{{skill-slug-1}}/SKILL.md): {{one-sentence description}}
+- [`{{skill-slug-2}}`](./{{skill-slug-2}}/SKILL.md): {{one-sentence description}}
+
+### {{Theme 2}}
+
+- [`{{skill-slug-3}}`](./{{skill-slug-3}}/SKILL.md): {{one-sentence description}}
+
+---
+
+## Reference graph
 
 ```mermaid
 graph LR
@@ -34,27 +34,27 @@ graph LR
     B ===>|composes-with| D[skill-d]
 ```
 
-图例:
+Legend:
 - `-->`  depends-on
 - `-.->` contrasts-with
 - `===>` composes-with
 
 ---
 
-## 推荐学习顺序
+## Suggested learning order
 
-(从依赖图的叶子节点开始, 向上)
+(Start from the leaves of the dependency graph and move upward.)
 
-1. **{{skill-a}}** — 最基础, 没有前置
-2. **{{skill-b}}** — 依赖 skill-a
-3. **{{skill-c}}** — 依赖 skill-a, 与 skill-b 互补
+1. **{{skill-a}}**: foundational, no prerequisites.
+2. **{{skill-b}}**: depends on skill-a.
+3. **{{skill-c}}**: depends on skill-a, complements skill-b.
 ...
 
 ---
 
-## 接入 darwin-skill
+## Feeding into darwin-skill
 
-所有 skill 均带有 `test-prompts.json` (darwin-skill 兼容格式), 可直接接入自动进化:
+Every skill ships with `test-prompts.json` in darwin-skill compatible format. Plug into automatic evolution:
 
 ```
 darwin evolve books/{{book-slug}}/
@@ -62,8 +62,8 @@ darwin evolve books/{{book-slug}}/
 
 ---
 
-## 审计轨迹
+## Audit trail
 
-- 候选单元池: [candidates/](./candidates/)
-- 被淘汰的候选 (含原因): [rejected/](./rejected/)
+- Candidate pool: [candidates/](./candidates/)
+- Rejected candidates (with reasons): [rejected/](./rejected/)
 - BOOK_OVERVIEW: [BOOK_OVERVIEW.md](./BOOK_OVERVIEW.md)

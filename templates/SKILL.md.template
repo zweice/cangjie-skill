@@ -1,106 +1,106 @@
 ---
 name: {{skill-slug}}
 description: |
-  {{何时调用 + 何时不调用 + 关键 trigger 信号, ≤300 字}}
-  基于 A2 段, 用于 Claude 激活判断。示例:
-  用户在纠结一个决策、列举正面理由却理不出头绪时;或在问"怎么做 X 才能成功"时。
-  不适用于: 纯信息查询、日常琐碎选择。
-source_book: 《{{BOOK_TITLE}}》 {{AUTHOR}}
-source_chapter: {{章节}}
+  {{When to invoke + when not to invoke + key trigger signals, ≤ 300 chars.}}
+  Based on the A2 section. Claude uses this to decide activation. Example:
+  When the user is stuck on a decision and keeps listing pros without reaching clarity; or when the user asks "how do I do X successfully?".
+  NOT for: pure information lookup, everyday trivial choices.
+source_book: {{BOOK_TITLE}} ({{ORIGINAL_TITLE}}), {{AUTHOR}}
+source_chapter: {{chapter}}
 tags: [{{tag1}}, {{tag2}}]
-related_skills: []    # 阶段 3 填充
+related_skills: []    # filled in Stage 3
 ---
 
 # {{Skill Title}}
 
-## R — 原文 (Reading)
+## R: Reading (original text)
 
-> {{原文引用, ≤150 字, 必须标注章节/页码}}
+> {{original quote, ≤ 150 chars, must cite chapter/page}}
 >
 > — {{AUTHOR}}, {{CHAPTER}}
 
 ---
 
-## I — 方法论骨架 (Interpretation)
+## I: Interpretation (methodology skeleton)
 
-{{ 用自己的话重写, 5-15 行。
-   读完这段, 一个没读过原书的人应当能理解这个方法论在做什么。
-   禁止照搬原文, 禁止堆砌修辞。}}
+{{ Rewrite in your own words, 5-15 lines.
+   After reading this section, a person who has never read the book should be able to understand what this methodology does.
+   No verbatim copying; no rhetorical flourishes. }}
 
 ---
 
-## A1 — 书中的应用 (Past Application)
+## A1: Past Application (cases from the book)
 
-### 案例 1: {{案例名}}
-- **问题**: {{作者遇到了什么}}
-- **方法论的使用**: {{作者怎么用这个方法论思考}}
-- **结论**: {{得出了什么}}
-- **结果**: {{实际发生了什么}}
+### Case 1: {{case name}}
+- **Problem**: {{what the author encountered}}
+- **Using the methodology**: {{how the author reasoned with it}}
+- **Conclusion**: {{what was derived}}
+- **Outcome**: {{what actually happened}}
 
-### 案例 2 (如有)
+### Case 2 (if any)
 ...
 
 ---
 
-## A2 — 触发场景 (Future Trigger) ★
+## A2: Future Trigger ★
 
-### 用户会在什么情境下需要这个 skill?
+### In what situations will the user need this skill?
 
-1. {{场景 1 — 具体到可识别的情况}}
-2. {{场景 2}}
-3. {{场景 3}}
+1. {{scenario 1, specific enough to recognize}}
+2. {{scenario 2}}
+3. {{scenario 3}}
 
-### 语言信号 (用户的话里出现这些就应激活)
+### Language signals (activate when these appear in the user's words)
 
-- "{{典型措辞 1}}"
-- "{{典型措辞 2}}"
-- "{{典型措辞 3}}"
+- "{{typical phrasing 1}}"
+- "{{typical phrasing 2}}"
+- "{{typical phrasing 3}}"
 
-### 与相邻 skill 的区分
+### Differentiation from neighboring skills
 
-- 与 `{{related-skill-a}}` 的区别: {{ ... }}
-- 与 `{{related-skill-b}}` 的区别: {{ ... }}
-
----
-
-## E — 可执行步骤 (Execution)
-
-当 skill 被激活后, agent 应按以下步骤执行:
-
-1. **{{步骤 1}}**
-   - 完成标准: {{如何判断这一步已完成}}
-
-2. **{{步骤 2}}**
-   - 完成标准: {{ ... }}
-   - 判停条件: 若 {{X}} 则跳到步骤 {{N}}
-
-3. **{{步骤 3}}**
-   - 完成标准: {{ ... }}
+- Difference from `{{related-skill-a}}`: {{ ... }}
+- Difference from `{{related-skill-b}}`: {{ ... }}
 
 ---
 
-## B — 边界 (Boundary) ★
+## E: Execution (actionable steps)
 
-### 不要在以下情况使用此 skill
+Once activated, the agent executes as follows:
 
-- {{反场景 1 — 为什么不适用}}
-- {{反场景 2}}
+1. **{{Step 1}}**
+   - Completion criterion: {{how to tell this step is done}}
 
-### 作者在书中警告的失败模式
+2. **{{Step 2}}**
+   - Completion criterion: {{ ... }}
+   - Stop condition: if {{X}}, jump to step {{N}}.
 
-- {{ 来自 counter-example-extractor 的对应反例 }}
+3. **{{Step 3}}**
+   - Completion criterion: {{ ... }}
 
-### 作者的盲点 / 时代局限
+---
 
-- {{ 来自阶段 0 批判阶段 }}
+## B: Boundary ★
 
-### 容易混淆的邻近方法论
+### Do NOT use this skill in these cases
+
+- {{negative scenario 1: why it doesn't apply}}
+- {{negative scenario 2}}
+
+### Failure modes the author warns about in the book
+
+- {{ From the counter-example extractor output. }}
+
+### Author blind spots / temporal limits
+
+- {{ From the Stage-0 critical analysis. }}
+
+### Neighboring methodologies easily confused with this
 
 - {{ ... }}
 
 ---
 
-## 相关 skills (阶段 3 填充)
+## Related skills (Stage 3)
 
 - depends-on: {{}}
 - contrasts-with: {{}}
@@ -108,8 +108,8 @@ related_skills: []    # 阶段 3 填充
 
 ---
 
-## 审计信息
+## Audit
 
-- **验证通过**: V1 ✓ / V2 ✓ / V3 ✓
-- **测试通过率**: {{%}} (详见 test-prompts.json)
-- **蒸馏时间**: {{DATE}}
+- **Verifications**: V1 ✓ / V2 ✓ / V3 ✓
+- **Test pass rate**: {{%}} (see test-prompts.json)
+- **Distillation date**: {{DATE}}

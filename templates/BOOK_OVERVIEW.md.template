@@ -1,101 +1,101 @@
-# {{BOOK_TITLE}} — 整书理解 (阶段 0 产出)
+# {{BOOK_TITLE}}: whole-book comprehension (Stage 0 output)
 
-> 本文档是 book2skill 流水线的阶段 0 产出, 后续所有 extractor 和 skill 都以此为全局上下文。
+> This document is the Stage-0 output of the book2skill pipeline. Every downstream extractor and skill uses it as global context.
 
-## 基本信息
+## Basic information
 
-- **书名**: {{BOOK_TITLE}}
-- **作者**: {{AUTHOR}}
-- **出版年**: {{YEAR}}
-- **版本来源**: {{SOURCE_FILE}}
-- **处理时间**: {{DATE}}
+- **Title**: {{BOOK_TITLE}}
+- **Author**: {{AUTHOR}}
+- **Year**: {{YEAR}}
+- **Source file**: {{SOURCE_FILE}}
+- **Processed**: {{DATE}}
 
 ---
 
-## 1. 结构 (Structural)
+## 1. Structural
 
-### 类型
-{{ 方法论 / 传记 / 哲学 / 实操手册 / ... }}
+### Type
+{{ methodology / biography / philosophy / practical manual / ... }}
 
-### 一句话主旨
-{{ 用一句话说清这本书在讲什么, 必须真的是一句 }}
+### One-sentence gist
+{{ One sentence that captures what the book is about. Must actually be one sentence. }}
 
-### 骨架 (主要论点及其关系)
+### Skeleton (main claims and their relationships)
 
-1. {{论点 1}}
-2. {{论点 2}}
-3. {{论点 3}}
+1. {{claim 1}}
+2. {{claim 2}}
+3. {{claim 3}}
 ...
 
-**论点之间的关系**: {{ 并列 / 递进 / 对比 / 反驳 / 层层深入 }}
+**Relationship between claims**: {{ parallel / progressive / contrast / rebuttal / deepening }}
 
-### 作者要解决的核心问题
-{{ 作者写这本书是为了回答什么问题 }}
+### The core problem the author wants to solve
+{{ What question was the author trying to answer by writing this book? }}
 
 ---
 
-## 2. 解释 (Interpretive)
+## 2. Interpretive
 
-### 关键术语 (作者本人的用法)
+### Key terms (author's usage)
 
-| 术语 | 作者的定义 | 和常识用法的差异 |
+| Term | Author's definition | Difference from common usage |
 |---|---|---|
 | {{term}} | {{author's definition}} | {{what's different}} |
 
-### 核心命题 (用自己的话)
+### Core propositions (in your own words)
 
-1. {{命题 1}}
-2. {{命题 2}}
+1. {{proposition 1}}
+2. {{proposition 2}}
 ...
 
-### 论证链
-{{ 作者用什么证据/论证路径把这些命题串起来 }}
+### Argument chain
+{{ What evidence and reasoning path does the author use to tie these propositions together? }}
 
 ---
 
-## 3. 批判 (Critical) ★
+## 3. Critical ★
 
-### 作者的时代局限
+### Temporal limits
 - {{ ... }}
 
-### 作者的立场盲点
+### Positional blind spots
 - {{ ... }}
 
-### 未被证明的假设
+### Unproven assumptions
 - {{ ... }}
 
-### 最强反对意见
-{{ 如果有人要反驳这本书, 最强的论点会是什么 }}
+### Strongest counter-argument
+{{ If someone were to rebut this book, what would the strongest argument be? }}
 
-> **以上批判会直接成为下游 skill 的 Boundary (B) 字段来源**
+> **The items above feed directly into the Boundary (B) sections of downstream skills.**
 
 ---
 
-## 4. 应用潜力 (Applicability)
+## 4. Applicability
 
-### 可 skill 化的内容
-- [ ] {{候选主题 1}}
-- [ ] {{候选主题 2}}
+### Content suitable for skill-ification
+- [ ] {{candidate topic 1}}
+- [ ] {{candidate topic 2}}
 ...
 
-### 不适合 skill 化的内容
-- {{ 这些内容会作为 example / 引用保留, 但不独立成 skill }}
+### Content NOT suitable for skill-ification
+- {{ These will be preserved as examples or quotes, not as standalone skills. }}
 
-### 预估 skill 数量
-**约 {{N}} 个** (最终由阶段 1.5 三重验证决定, 这里只是粗估)
+### Estimated skill count
+**About {{N}}** (final number decided by Stage 1.5 triple verification; this is a rough estimate.)
 
-### 优先级排序 (按"最能赋能普通人"的角度)
+### Priority ranking (by "what empowers an ordinary person most")
 1. {{top priority}}
 2. {{...}}
 
 ---
 
-## ✅ 质量门检查
+## ✅ Quality-gate check
 
-- [ ] 主旨能用一句话说清
-- [ ] 骨架列出 3–7 个一级论点
-- [ ] 关键术语词典 ≥5 条
-- [ ] 批判阶段列出 ≥3 条作者局限
-- [ ] 已向用户展示并得到确认
+- [ ] Gist compresses to one sentence.
+- [ ] Skeleton lists 3-7 top-level claims.
+- [ ] Key-terms dictionary ≥ 5 entries.
+- [ ] Critical section lists ≥ 3 author limits.
+- [ ] Shown to the user and confirmed.
 
-**用户确认时间**: {{ }}
+**User confirmation time**: {{ }}
