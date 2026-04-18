@@ -1,141 +1,141 @@
 ---
 name: book2skill
-description: Distill a book into a coherent set of executable skills. Use when the user asks to "拆书" / "蒸馏一本书" / "把 XX 书做成 skill" / "turn a book into skills" — i.e. wants a book's frameworks, principles, and methodologies extracted into atomic, reusable Claude skills that an agent can invoke in real-world situations. NOT for simple summarization, book reviews, or role-playing as the author (that is nuwa-skill's job).
+description: Distill a book into a coherent set of executable skills. Use when the user asks to turn a book into skills, distill a book's methodology into reusable patterns, or extract frameworks, principles, and decision models from source text for agent reuse. NOT for simple summarization, book reviews, or role-playing as the author (that is nuwa-skill's job).
 ---
 
-# book2skill — 把一本书蒸馏成一组可执行 skills 的元 skill
+# book2skill: the meta-skill that distills a book into a set of executable skills
 
-## 使命
+## Mission
 
-把一本书里沉淀的方法论,拆解成一组**原子化、可被 agent 在真实场景下调用**的 skills,让读者真正用起来。
+Take the methodology embedded in a book and break it down into a set of **atomic, agent-callable** skills that readers can actually use in practice.
 
-**边界**:
-- ✅ 做: 方法论 / 决策框架 / 清单 / 原则 / 概念体系的蒸馏
-- ❌ 不做: 书摘 / 读后感 / 作者人设角色扮演 (后者请用 nuwa-skill)
+**Scope**:
+- ✅ In scope: methodology, decision frameworks, checklists, principles, concept systems
+- ❌ Out of scope: book summaries, book reviews, author role-play (use nuwa-skill for those)
 
-## 核心方法论: RIA-TV++
+## Core methodology: RIA-TV++
 
-一个四阶段 + 并行提取 + 三重验证 + darwin 兼容测试的流水线。详见 `methodology/00-overview.md`。
+A four-stage pipeline with parallel extraction, triple verification, and darwin-compatible testing. See `methodology/00-overview.md` for details.
 
 ```
-阶段 0: Adler 整书理解     → BOOK_OVERVIEW.md
-阶段 1: 5 个 agent 并行提取 → 候选方法论单元池
-阶段 1.5: 三重验证筛选       → 通过的单元
-阶段 2: RIA++ 构造 skill     → 每个 skill 的 SKILL.md
-阶段 3: Zettelkasten 链接    → INDEX.md
-阶段 4: 压力测试 (darwin 兼容) → test-prompts.json + 回炉淘汰
+Stage 0: Adler whole-book comprehension  -> BOOK_OVERVIEW.md
+Stage 1: 5 parallel extraction agents    -> candidate methodology pool
+Stage 1.5: triple-verification filter    -> units that pass
+Stage 2: RIA++ skill construction        -> SKILL.md per skill
+Stage 3: Zettelkasten linking            -> INDEX.md
+Stage 4: Pressure testing (darwin-compat)-> test-prompts.json + re-do failures
 ```
 
-## 何时调用此 skill
+## When to invoke this skill
 
-用户说类似:
-- "帮我拆《穷查理宝典》"
-- "把毛选蒸馏成 skill"
+When the user says things like:
+- "Help me distill Poor Charlie's Almanack"
+- "Turn the Selected Works of Mao Zedong (毛选) into skills"
 - "distill this book into skills: <path>"
-- "我想把这本书的方法论做成可用的 skill"
+- "I want to turn this book's methodology into usable skills"
 
-## 输入要求
+## Input requirements
 
-在开始前**必须**从用户处确认:
-1. **书的文本来源**: PDF / EPUB / TXT 文件路径, 或可访问的纯文本。**不要**在没有文本的情况下"凭记忆"拆书 — 宁可停下来问用户要。
-2. **书名 + 作者 + 出版年**: 用于目录命名和审计。
-3. **是否首次试点**: 如果用户是第一次用 book2skill,建议先拆 1 本验证流程再批量。
+Before starting, you **must** confirm with the user:
+1. **Source text**: PDF, EPUB, or TXT file path, or accessible plain text. **Do not** distill a book "from memory" without the actual text. Stop and ask the user for it.
+2. **Title + author + publication year**: used for directory naming and the audit trail.
+3. **Pilot run?**: if this is the user's first time with book2skill, recommend distilling one book to validate the pipeline before going batch.
 
-## 输出结构
+## Output structure
 
 ```
 books/<book-slug>/
-├── BOOK_OVERVIEW.md           # 阶段 0 产出: 主旨/骨架/术语/批判
-├── INDEX.md                   # 阶段 3 产出: skill 总览 + 引用图
-├── candidates/                # 阶段 1 产出: 原始候选池 (审计用)
-├── rejected/                  # 阶段 1.5 淘汰的单元 + 原因 (审计用)
+├── BOOK_OVERVIEW.md           # Stage 0 output: gist, skeleton, terms, critique
+├── INDEX.md                   # Stage 3 output: skill overview + reference graph
+├── candidates/                # Stage 1 output: raw candidate pool (audit)
+├── rejected/                  # Stage 1.5 rejected units + reasons (audit)
 ├── <skill-slug-1>/
 │   ├── SKILL.md
-│   └── test-prompts.json      # darwin-skill 兼容格式
+│   └── test-prompts.json      # darwin-skill compatible format
 ├── <skill-slug-2>/
 │   └── ...
 ```
 
-## 执行流程 (严格按顺序)
+## Execution flow (strict order)
 
-### 阶段 0 — 整书理解
+### Stage 0: whole-book comprehension
 
-1. 读取用户提供的书本文本。大文件分块阅读。
-2. 执行 `methodology/01-stage0-adler.md` 中的 Adler 四步 (结构 / 解释 / 批判 / 应用)。
-3. 按 `templates/BOOK_OVERVIEW.md.template` 填充,写入 `books/<slug>/BOOK_OVERVIEW.md`。
-4. 把产出展示给用户确认:"骨架我理解对了吗?有没有你希望重点突出的方向?" 得到确认再进入阶段 1。
+1. Read the book text provided by the user. Chunk large files.
+2. Execute the four Adler steps (structural, interpretive, critical, applicative) from `methodology/01-stage0-adler.md`.
+3. Fill in `templates/BOOK_OVERVIEW.md.template` and write it to `books/<slug>/BOOK_OVERVIEW.md`.
+4. Show the output to the user for confirmation: "Did I get the skeleton right? Anything you want me to emphasize?" Wait for confirmation before moving to stage 1.
 
-### 阶段 1 — 5 个 sub-agent 并行提取
+### Stage 1: 5 parallel sub-agents extract
 
-**并行** spawn 5 个 Task sub-agents(使用 Agent 工具,一次调用中发起 5 个):
+**Parallel** spawn of 5 Task sub-agents (via the Agent tool, dispatched in a single call):
 
-| sub-agent | 读取的 prompt | 产出 |
+| sub-agent | prompt read | output |
 |---|---|---|
-| 框架提取器 | `extractors/framework-extractor.md` | 决策框架 / 思维模型 |
-| 原则提取器 | `extractors/principle-extractor.md` | 原则 / 清单 / 规则 |
-| 案例提取器 | `extractors/case-extractor.md` | 作者在书中亲自使用过的实例 |
-| 反例提取器 | `extractors/counter-example-extractor.md` | 书中警告的失败模式 |
-| 术语提取器 | `extractors/glossary-extractor.md` | 关键概念词典 |
+| Framework extractor | `extractors/framework-extractor.md` | decision frameworks, thinking models |
+| Principle extractor | `extractors/principle-extractor.md` | principles, checklists, rules |
+| Case extractor | `extractors/case-extractor.md` | cases the author personally used in the book |
+| Counter-example extractor | `extractors/counter-example-extractor.md` | failure patterns the book warns against |
+| Glossary extractor | `extractors/glossary-extractor.md` | key concept dictionary |
 
-每个 sub-agent 独立读书、独立提取、独立输出到 `books/<slug>/candidates/<type>.md`。
+Each sub-agent reads the book independently, extracts independently, and writes to `books/<slug>/candidates/<type>.md`.
 
-### 阶段 1.5 — 三重验证筛选
+### Stage 1.5: triple-verification filter
 
-读取 `methodology/03-stage1.5-triple-verify.md`,对每个候选单元执行:
+Following `methodology/03-stage1.5-triple-verify.md`, run each candidate unit through:
 
-- **V1 跨域**: 书中至少 2 个独立段落有佐证?
-- **V2 预测力**: 能用它回答一个书里没明说的新问题吗?
-- **V3 独特性**: 不是任何聪明人都会说的常识吗?
+- **V1 Cross-evidence**: at least 2 independent passages in the book support it?
+- **V2 Predictive power**: can you use it to answer a new question the book doesn't explicitly address?
+- **V3 Uniqueness**: is this beyond what any smart person would already say?
 
-通过的进入阶段 2。不通过的写入 `books/<slug>/rejected/` 并附原因 — 保留审计轨迹,也允许用户事后捞回。
+Passing units move to stage 2. Failing units go to `books/<slug>/rejected/` with a reason. Keep the audit trail, and let the user recover items later if needed.
 
-### 阶段 2 — RIA++ 构造 skill
+### Stage 2: RIA++ skill construction
 
-对每个通过的单元,按 `templates/SKILL.md.template` 填充:
+For each passing unit, fill in `templates/SKILL.md.template`:
 
-- **R (Reading)**: 原文引用 ≤150 字/段
-- **I (Interpretation)**: 用自己的话重写方法论骨架 (避免照搬译本)
-- **A1 (Past Application)**: 书中作者用过的案例
-- **A2 (Future Trigger)** ★: 用户在什么情境下会需要这个 → skill 的 `description` 字段
-- **E (Execution)**: 1-2-3 可执行步骤
-- **B (Boundary)**: 什么时候不适用 / 来自阶段 0 批判阶段的作者盲点
+- **R (Reading)**: original quote, ≤150 chars per passage
+- **I (Interpretation)**: rewrite the methodology skeleton in your own words (avoid copying the translation verbatim)
+- **A1 (Past Application)**: cases the author used in the book
+- **A2 (Future Trigger)** ★: what situation will the user be in when they need this. Goes into the skill's `description` field.
+- **E (Execution)**: 1-2-3 executable steps
+- **B (Boundary)**: when it doesn't apply, and author blind spots from the stage-0 critique
 
-细则见 `methodology/04-stage2-ria-plus.md`。
+Details in `methodology/04-stage2-ria-plus.md`.
 
-### 阶段 3 — Zettelkasten 链接
+### Stage 3: Zettelkasten linking
 
-按 `methodology/05-stage3-zettelkasten.md`:
-1. 找出 skill 之间的引用关系 (A 依赖 B / A 对比 B / A 组合 B)
-2. 在每个 SKILL.md 末尾补"相关 skills"段
-3. 按 `templates/INDEX.md.template` 生成 `INDEX.md` (含引用图 mermaid)
+Per `methodology/05-stage3-zettelkasten.md`:
+1. Find reference relationships between skills (A depends on B, A contrasts with B, A composes with B).
+2. Append a "related skills" section to each SKILL.md.
+3. Generate `INDEX.md` from `templates/INDEX.md.template` (includes a mermaid reference graph).
 
-### 阶段 4 — 压力测试 (darwin 兼容)
+### Stage 4: pressure testing (darwin-compatible)
 
-对每个 skill 按 `methodology/06-stage4-pressure-test.md`:
-1. 设计 5–10 条测试 prompt,按 `templates/test-prompts.json.template` 写入 `test-prompts.json`
-2. 至少包括 3 类: **应调用** / **不应调用 (诱饵)** / **边界模糊**
-3. 本地跑一遍,**未过的回炉重做阶段 2** — 不做"表面修补"
-4. 全部通过后通知用户: "已完成,可一键喂给 darwin-skill 自动进化"
+For each skill, per `methodology/06-stage4-pressure-test.md`:
+1. Design 5 to 10 test prompts and write them to `test-prompts.json` using `templates/test-prompts.json.template`.
+2. Include at least 3 categories: **should invoke**, **should not invoke (decoy)**, **ambiguous edge case**.
+3. Run locally. **Failures go back to redo stage 2.** No "surface patches."
+4. Once all pass, tell the user: "Done. You can feed this straight into darwin-skill for automatic evolution."
 
-## 质量红线 (违反则阻止输出)
+## Quality red lines (violation blocks output)
 
-1. 每个 skill 必须通过**全部**三重验证
-2. 每个 skill 必须有完整的 R / I / A1 / A2 / E / B 六段
-3. 原文引用 ≤150 字/段
-4. 每个 skill 必须有 `test-prompts.json`,且包含诱饵测试 (不应调用的场景)
-5. `description` 字段必须明确 trigger 条件,不能只是"一个关于 X 的 skill"
+1. Every skill must pass **all** three verifications.
+2. Every skill must have complete R, I, A1, A2, E, and B sections.
+3. Original quotes capped at 150 chars per passage.
+4. Every skill must ship with `test-prompts.json` including decoy tests (scenarios where it should NOT invoke).
+5. The `description` field must specify trigger conditions clearly, not just "a skill about X".
 
-## 与 nuwa-skill / darwin-skill 的生态定位
+## Ecosystem position vs. nuwa-skill and darwin-skill
 
-- **nuwa-skill**: 蒸馏人 (思维方式 / 表达 DNA)
-- **book2skill** (本 skill): 蒸馏书 (方法论 / 框架 / 原则)
-- **darwin-skill**: 进化任意 skill
+- **nuwa-skill**: distills people (thinking styles, expression DNA)
+- **book2skill** (this skill): distills books (methodology, frameworks, principles)
+- **darwin-skill**: evolves any skill
 
-三者咬合: 本 skill 输出的 `test-prompts.json` 严格遵循 darwin-skill 格式,以便产出的 skill 可直接接入 darwin 做自动进化。
+The three interlock: `test-prompts.json` output by this skill strictly follows darwin-skill's format, so the produced skills can feed directly into darwin for automatic evolution.
 
-## 调用惯例
+## Conventions
 
-- **永远先试点 1 本** — 除非用户明确说"批量"
-- **阶段之间主动汇报进度** — 不要静默跑完再 dump 结果
-- **不凭记忆拆书** — 没文本就停下来问
-- **保留审计轨迹** — candidates/ 和 rejected/ 都要留
+- **Always pilot with 1 book first** unless the user explicitly says "batch".
+- **Report progress between stages.** Do not run silently and dump the result at the end.
+- **Never distill from memory.** Stop and ask if no text is available.
+- **Preserve the audit trail.** Keep candidates/ and rejected/.
