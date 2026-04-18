@@ -1,135 +1,134 @@
 # Cangjie Skill
 
-把一本书蒸馏成一组可执行的 Agent Skills。
+Distill a book into a set of executable AI skills.
 
-## 为什么做这件事
+## Why this exists
 
-最近有一个很火的 idea：把同事蒸馏成 skill。即便一个人离职了，他的经验、语气、工作方式都会被 AI 一定程度替代。[nuwa-skill](https://github.com/alchaincyf/nuwa-skill) 就是做这件事的——创造"人类 skill"，比如马斯克 skill、巴菲特 skill。配套的 [darwin-skill](https://github.com/alchaincyf/darwin-skill) 负责让这些 skill 自动进化。
+A recent idea has been going around: distilling colleagues into AI skills. When someone leaves, their experience, tone, and work style can still be partially replicated by AI. [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) does exactly this, creating "human skills" like an Elon Musk skill or a Warren Buffett skill. Its companion [darwin-skill](https://github.com/alchaincyf/darwin-skill) handles automatic skill evolution.
 
-蒸馏人很有价值——nuwa-skill 已经证明了这一点。而蒸馏人**写过的东西**，则是另一个维度的补充：一本书是作者花很长时间沉淀下来的思考，是深思熟虑后的精华。比起模仿一个人的表达方式，把他系统性输出的方法论拆出来、变成可以帮人解决实际问题的工具，同样是很有价值的事。
+Distilling people is valuable. nuwa-skill has already proven this. Distilling what people have **written** is a complementary dimension: a book represents years of deliberate thinking, the distilled essence of careful reflection. Rather than imitating someone's expression style, extracting their systematically produced methodologies into tools that help people solve real problems is equally valuable.
 
-而且还有一个真实的痛点：你可能看了很多书，但就是运用不起来。把书蒸馏成 skill 之后，AI agent 可以帮你在真实场景中调用这些知识，而不是让它们躺在笔记里落灰。
+There is also a real pain point: you might read many books but struggle to apply them. Knowledge stays at the "I've read it" level and never gets activated in real decisions. Once a book is distilled into skills, an AI agent can invoke that knowledge in real scenarios, instead of letting it gather dust in your notes.
 
-所以 cangjie-skill 的目标很明确：**蒸馏所有值得蒸馏的书**，把每一本高价值的书变成一套可独立调用、可组合使用、可压力测试的 AI skill 工具包。
+So cangjie-skill has one clear goal: **distill every book worth distilling**, turning each high-value book into a set of independently callable, composable, and pressure-testable AI skill packs.
 
-## 它解决了什么问题
+## What problems it solves
 
-- 看了很多书但用不起来——知识停留在"读过"层面，无法在真实决策中被调用
-- 书摘/读书笔记只是压缩，不是结构化复用——读完还是不知道"什么时候该用什么"
-- 一本书里真正值得变成工具的内容只有一小部分——需要严格的筛选而不是照单全收
-- 现有的读书方法论都是给人看的，不是给 agent 用的——需要面向执行而非面向阅读的蒸馏方法
+- Reading many books but never applying them. Knowledge stays at "I've read it" and never activates in real decisions.
+- Book summaries and reading notes are compression, not structured reuse. You still don't know "when to use what".
+- Only a small fraction of a book deserves to become a tool. Strict filtering is needed, not wholesale inclusion.
+- Existing reading methodologies are designed for human readers, not agent executors. Distillation must be execution-oriented, not reading-oriented.
 
-## 它是怎么工作的
+## How it works
 
-cangjie-skill 使用 **RIA-TV++** 流水线，把一本书从原始文本变成一组结构化的 skill。整个过程分六个阶段：
+cangjie-skill uses the **RIA-TV++** pipeline to transform a book from raw text into a set of structured skills. The process has six stages:
 
-1. **整书理解（Adler 分析）**——用 Mortimer Adler 的分析阅读法，对全书做结构、解释、批判、应用四步拆解，产出 `BOOK_OVERVIEW.md`
-2. **并行提取**——同时派 5 个专项提取器（框架、原则、案例、反例、术语），从原文中提取候选方法论单元
-3. **三重验证筛选**——每个候选必须通过三项检验：书中至少有 2 处独立佐证（跨域）、能回答书中未明说的新问题（预测力）、不是常识（独特性）。通过率通常只有 25-50%
-4. **RIA++ 构造**——将验证通过的内容按 R（原文引用）/ I（用自己的话重写）/ A1（书中案例）/ A2（未来触发场景）/ E（可执行步骤）/ B（边界与盲点）六个维度结构化
-5. **Zettelkasten 链接**——找出 skill 之间的依赖、对比、组合关系，生成 `INDEX.md` 和引用图
-6. **压力测试**——为每个 skill 设计包含诱饵题的测试用例，未通过的回炉重做
+1. **Whole-book comprehension (Adler analysis)**: structural, interpretive, critical, and applicability analysis using Mortimer Adler's method, producing `BOOK_OVERVIEW.md`.
+2. **Parallel extraction**: five specialized extractors (frameworks, principles, cases, counter-examples, glossary) run simultaneously to pull candidate units from the source text.
+3. **Triple verification**: each candidate must pass three checks: at least 2 independent supporting passages (cross-evidence), ability to answer a novel question (predictive power), and non-commonsense uniqueness. Pass rate is typically 25 to 50%.
+4. **RIA++ construction**: verified content is structured into six dimensions. R (original quote), I (own-words reconstruction), A1 (book cases), A2 (future trigger scenarios), E (executable steps), B (boundaries and blind spots).
+5. **Zettelkasten linking**: dependency, contrast, and composition relationships between skills are identified, producing `INDEX.md` with a reference graph.
+6. **Pressure testing**: test prompts including bait questions are designed for each skill. Failures go back for full reconstruction.
 
-RIA-TV++ 这个名字拆开看：
-- **RIA**：来自赵周《这样读书就够了》的便签拆书法（Reading / Interpretation / Appropriation）
-- **TV**：Triple Verification，三重验证
-- **++**：面向 agent 执行的扩展——E（Execution 可执行步骤）+ B（Boundary 边界）
+The name RIA-TV++ breaks down as:
+- **RIA**: from Zhao Zhou's (赵周) bookmark method in *That's Enough Reading* (《这样读书就够了》). Reading / Interpretation / Appropriation.
+- **TV**: Triple Verification.
+- **++**: agent-oriented extensions. E (Execution) and B (Boundary).
 
-## 效果示例
+## Effect examples
 
-### 示例 1：从一本书到一套 skill 工具包
+### Example 1: from a book to a skill pack
 
-**用户需求**
+**User need**
 
-"我想把一本书里的核心方法论抽成可复用的 AI skills，而不是只做读书摘要。"
+"I want to turn a book's core methodologies into reusable AI skills, not just a reading summary."
 
-**cangjie-skill 如何判断**
+**How cangjie-skill reasons**
 
-- 先看源材料是否存在可重复调用的方法论单元
-- 再区分哪些内容适合做独立 skill，哪些只适合做候选或背景
-- 最后输出结构化 skill 仓库，而不是一篇总结文章
+- Check whether the source material has reusable methodological units.
+- Distinguish what deserves to be a standalone skill vs. background material.
+- Output a structured skill repository, not a single summary document.
 
-**最终输出示例**
+**Example output**
 
-> 输出将不是一个单文件摘要，而是一个多 skill 仓库：包含 `BOOK_OVERVIEW.md` 作为全局理解，`INDEX.md` 作为技能地图，若干 `*/SKILL.md` 作为独立模块，以及 `test-prompts.json` 用于验证触发场景。
+> The result will not be one summary document. It will be a multi-skill repository with `BOOK_OVERVIEW.md`, `INDEX.md`, multiple `*/SKILL.md` files, and `test-prompts.json` for trigger testing.
 
-### 示例 2：不是压缩，是结构化复用
+### Example 2: structured reuse, not compression
 
-**用户需求**
+**User need**
 
-"我不希望这本书只变成一个很长的说明文，我想要可以在 agent 里复用的技能包。"
+"I don't want a long explanatory article. I want a skill pack my agent can reuse."
 
-**cangjie-skill 如何判断**
+**How cangjie-skill reasons**
 
-- 判断目标不是内容总结，而是结构化复用
-- 优先生成可触发、可组合、可测试的 skill 单元
-- 对没有独立价值的内容进行淘汰，不强行保留
+- Target is structured reuse, not narrative compression.
+- Prioritize triggerable, composable, testable skill units.
+- Reject material that doesn't deserve standalone skill status.
 
-**最终输出示例**
+**Example output**
 
-> 系统会把内容拆成多个带触发条件、适用边界、使用方式和关联关系的 skills，而不是把整本书压缩成一篇泛化总结。
+> The system produces multiple skill modules with trigger conditions, boundaries, execution patterns, and related-skill links, rather than flattening the source into one generalized note.
 
-## 已生成的 skill packs
+## Generated skill packs
 
-| 仓库 | 来源 | Skills 数 |
-|------|------|-----------|
-| [buffett-letters-skill](https://github.com/kangarooking/buffett-letters-skill) | 巴菲特致股东的信（1957-2023） | 20 |
-| [cognitive-dividend-skill](https://github.com/kangarooking/cognitive-dividend-skill) | 《认知红利》 | 15 |
-| [duan-yongping-skill](https://github.com/kangarooking/duan-yongping-skill) | 段永平投资问答录（商业逻辑+投资逻辑） | 15 |
-| [poor-charlies-almanack-skill](https://github.com/kangarooking/poor-charlies-almanack-skill) | 《穷查理宝典》 | 12 |
-| [no-rules-rules-skill](https://github.com/kangarooking/no-rules-rules-skill) | 《不拘一格：网飞的自由与责任工作法》 | 10 |
-| [huangdi-neijing-skill](https://github.com/kangarooking/huangdi-neijing-skill) | 《黄帝内经》（素问+灵枢） | 22 |
+| Repository | Source | Skills |
+|------------|--------|--------|
+| [buffett-letters-skill](https://github.com/kangarooking/buffett-letters-skill) | Buffett's shareholder letters (1957-2023) | 20 |
+| [cognitive-dividend-skill](https://github.com/kangarooking/cognitive-dividend-skill) | *Cognitive Dividend* (《认知红利》) | 15 |
+| [duan-yongping-skill](https://github.com/kangarooking/duan-yongping-skill) | Duan Yongping's Q&A (business and investment logic) | 15 |
+| [poor-charlies-almanack-skill](https://github.com/kangarooking/poor-charlies-almanack-skill) | *Poor Charlie's Almanack* (《穷查理宝典》) | 12 |
+| [no-rules-rules-skill](https://github.com/kangarooking/no-rules-rules-skill) | *No Rules Rules: Netflix and the Culture of Reinvention* (《不拘一格》) | 10 |
+| [huangdi-neijing-skill](https://github.com/kangarooking/huangdi-neijing-skill) | *Huangdi Neijing* (《黄帝内经》, Suwen + Lingshu) | 22 |
 
-后续计划蒸馏更多高价值书籍。候选书单包括但不限于：毛选、君主论。
+More high-value books are planned for distillation. Candidates include, but are not limited to, *Selected Works of Mao Zedong* (毛选) and Machiavelli's *The Prince* (君主论).
 
-## 仓库结构
+## Repository structure
 
 ```text
 cangjie-skill/
-├── README.md              ← 你正在看的
-├── README.en.md           ← English version
-├── README.ja.md           ← 日本語版
-├── LICENSE                ← MIT
-├── SKILL.md               ← 元 skill 定义（book2skill 的完整执行规范）
-├── methodology/           ← RIA-TV++ 各阶段的方法论文档
-├── extractors/            ← 5 个并行提取器的 prompt 定义
-└── templates/             ← SKILL.md / INDEX.md / BOOK_OVERVIEW.md 模板
+├── README.md              <- You are here
+├── README.ja.md           <- Japanese version
+├── LICENSE                <- MIT
+├── SKILL.md               <- Meta-skill definition (full execution spec for book2skill)
+├── methodology/           <- RIA-TV++ stage-by-stage methodology docs
+├── extractors/            <- Prompt definitions for the 5 parallel extractors
+└── templates/             <- SKILL.md / INDEX.md / BOOK_OVERVIEW.md templates
 ```
 
-## 生态
+## Ecosystem
 
-cangjie-skill 是一个更大的 skill 生态的一部分：
+cangjie-skill is part of a larger skill ecosystem:
 
-- [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) — 蒸馏人（思维方式、表达 DNA）
-- **cangjie-skill**（本仓库）— 蒸馏书（方法论、框架、原则）
-- [darwin-skill](https://github.com/alchaincyf/darwin-skill) — 进化任意 skill
+- [nuwa-skill](https://github.com/alchaincyf/nuwa-skill): distills people (thinking styles, expression DNA)
+- **cangjie-skill** (this repo): distills books (methodologies, frameworks, principles)
+- [darwin-skill](https://github.com/alchaincyf/darwin-skill): evolves any skill
 
-三者咬合：nuwa 蒸馏人，cangjie 蒸馏书，darwin 让它们持续进化。
+They interlock: nuwa distills people, cangjie distills books, darwin keeps them evolving.
 
-## More Skills
+## More skills
 
-- [Buffett Letters Skill](https://github.com/kangarooking/buffett-letters-skill) — 巴菲特 60+ 年致股东信的 20 个投资判断 skill
-- [Poor Charlie's Almanack Skill](https://github.com/kangarooking/poor-charlies-almanack-skill) — 查理·芒格核心思维方法的 12 个决策与判断 skill
-- [No Rules Rules Skill](https://github.com/kangarooking/no-rules-rules-skill) — 网飞自由与责任文化的 10 个组织设计 skill
-- [Cognitive Dividend Skill](https://github.com/kangarooking/cognitive-dividend-skill) — 《认知红利》思维升级的 15 个认知工具 skill
-- [Duan Yongping Skill](https://github.com/kangarooking/duan-yongping-skill) — 段永平投资问答录的 15 个商业与投资 skill
-- [Huangdi Neijing Skill](https://github.com/kangarooking/huangdi-neijing-skill) — 《黄帝内经》素问12+灵枢10共22个思维方法 skill
+- [Buffett Letters Skill](https://github.com/kangarooking/buffett-letters-skill): 20 investment reasoning skills from Buffett's 60+ years of shareholder letters.
+- [Poor Charlie's Almanack Skill](https://github.com/kangarooking/poor-charlies-almanack-skill): 12 decision-making and judgment skills from Charlie Munger's core thinking methods.
+- [No Rules Rules Skill](https://github.com/kangarooking/no-rules-rules-skill): 10 organizational design skills from Netflix's culture of freedom and responsibility.
+- [Cognitive Dividend Skill](https://github.com/kangarooking/cognitive-dividend-skill): 15 cognitive-tool skills for thinking upgrades from *Cognitive Dividend*.
+- [Duan Yongping Skill](https://github.com/kangarooking/duan-yongping-skill): 15 business and investment skills from Duan Yongping's Q&A collection.
+- [Huangdi Neijing Skill](https://github.com/kangarooking/huangdi-neijing-skill): 22 thinking-method skills from *Huangdi Neijing* (Suwen 12 + Lingshu 10).
 
-## 关于作者
+## About the author
 
-**袋鼠帝 kangarooking** — AI 博主，独立开发者。AI Top 公众号「袋鼠帝 AI 客栈」主理人
+**kangarooking** (袋鼠帝): AI blogger, indie developer. Creator of the WeChat Official Account 「袋鼠帝 AI 客栈」 ("Kangaroo Emperor's AI Inn").
 
-火山引擎领航 KOL，百度千帆开发者大使，GLM 布道师，Trae 昆明第一任 Fellow
+Volcengine Navigation KOL, Baidu Qianfan Developer Ambassador, GLM Evangelist, Trae Kunming's First Fellow.
 
-| 平台 | 链接 |
-|------|------|
-| 𝕏 Twitter（袋鼠帝） | https://x.com/aikangarooking |
-| 小红书（袋鼠帝） | https://xhslink.com/m/5YejKvIDBbL |
-| 抖音（袋鼠帝） | https://v.douyin.com/hYpsjphuuKc |
-| 公众号 | 袋鼠帝 AI 客栈 |
-| 视频号 | AI 袋鼠帝 |
+| Platform | Link |
+|----------|------|
+| 𝕏 Twitter | https://x.com/aikangarooking |
+| Xiaohongshu | https://xhslink.com/m/5YejKvIDBbL |
+| Douyin | https://v.douyin.com/hYpsjphuuKc |
+| WeChat Official Account | 袋鼠帝 AI 客栈 |
+| WeChat Video Channel | AI 袋鼠帝 |
 
-微信公众号「袋鼠帝 AI 客栈」二维码：
+WeChat Official Account 「袋鼠帝 AI 客栈」 QR code:
 
 ![](https://raw.githubusercontent.com/kangarooking/cangjie-skill/main/assets/kangarooking-gzh.png)
 
