@@ -1,0 +1,47 @@
+---
+name: {{book-slug}}
+description: {{ One-line pitch. Plain scalar, ≤ 1024 chars, NO colons inside the value. Describe the kinds of user situations that should trigger the whole pack, and make clear that it dispatches to specialized sub-skills. }}
+---
+
+**Source**: *{{BOOK_TITLE}}* by {{AUTHOR}} ({{PUBLISHER}}, {{YEAR}}).
+
+# {{BOOK_TITLE}} — skill pack
+
+## When this skill fires
+
+{{ 3–6 bullets describing the scenarios that put the user in need of this pack. Write them in the user's voice (direct or paraphrased quotes from the dispatch table below). End with an explicit "NOT for: <negative scenarios>" line. }}
+
+## How the pack is organized (progressive disclosure)
+
+This root file is a dispatcher. When the scenario is clear, read the matching sub-skill from `skills/` and follow its R / I / A1 / A2 / E / B structure. For broader context, consult `BOOK_OVERVIEW.md`, `INDEX.md`, `glossary.md`, or the evidence pool in `cases.md`.
+
+## Dispatch table — scenario → sub-skill file
+
+| If the user says something like... | Read | Why |
+|---|---|---|
+| "{{ user phrasing 1 }}" | `skills/{{slug-1}}.md` | {{ one-sentence reason }} |
+| "{{ user phrasing 2 }}" | `skills/{{slug-2}}.md` | {{ ... }} |
+| ... | ... | ... |
+
+## Execution protocol
+
+1. **Classify** the user's scenario against the dispatch table above.
+2. **Read** the matching `skills/<slug>.md` file in full. Each sub-skill follows the R / I / A1 / A2 / E / B structure.
+3. **Apply** the E (Execution) steps in order, with the completion criteria stated there.
+4. **Respect** the B (Boundary) section — do not invoke when author blind spots or temporal limits make the skill unsafe for this case.
+5. If multiple scenarios fit, prefer the more specific one. Meta-skills compose rather than compete — run them *before* a specialized move when the context is unfamiliar or preparation is needed.
+
+## Reference files
+
+- `BOOK_OVERVIEW.md` — Adler whole-book comprehension (Stage 0); includes the critical section that informs every skill's boundary.
+- `INDEX.md` — skill graph, relationship edges, suggested learning order.
+- `glossary.md` — terms where the author's usage departs from common meaning.
+- `cases.md` — verbatim case studies from the book, each with `bound_to` tags for which skill(s) it illustrates. Use as analogical evidence.
+
+## Author blind spots (apply to every sub-skill)
+
+{{ 3–5 bullets drawn from BOOK_OVERVIEW.md's Critical section. These bound the whole pack, not just individual skills. }}
+
+---
+
+*Distilled via the [cangjie-skill](https://github.com/kangarooking/cangjie-skill) book2skill pipeline (RIA-TV++) on {{DATE}}.*

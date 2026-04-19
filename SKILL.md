@@ -15,15 +15,16 @@ Take the methodology embedded in a book and break it down into a set of **atomic
 
 ## Core methodology: RIA-TV++
 
-A four-stage pipeline with parallel extraction, triple verification, and darwin-compatible testing. See `methodology/00-overview.md` for details.
+A six-stage pipeline with parallel extraction, triple verification, darwin-compatible testing, and a Claude-upload packaging step. See `methodology/00-overview.md` for details.
 
 ```
-Stage 0: Adler whole-book comprehension  -> BOOK_OVERVIEW.md
-Stage 1: 5 parallel extraction agents    -> candidate methodology pool
-Stage 1.5: triple-verification filter    -> units that pass
-Stage 2: RIA++ skill construction        -> SKILL.md per skill
-Stage 3: Zettelkasten linking            -> INDEX.md
-Stage 4: Pressure testing (darwin-compat)-> test-prompts.json + re-do failures
+Stage 0:   Adler whole-book comprehension  -> BOOK_OVERVIEW.md
+Stage 1:   5 parallel extraction agents    -> candidate methodology pool
+Stage 1.5: triple-verification filter      -> units that pass
+Stage 2:   RIA++ skill construction        -> SKILL.md per skill
+Stage 3:   Zettelkasten linking            -> INDEX.md
+Stage 4:   Pressure testing (darwin-compat)-> test-prompts.json + re-do failures
+Stage 5:   Package for Claude upload       -> dispatcher SKILL.md + dist/*.zip
 ```
 
 ## When to invoke this skill
@@ -115,7 +116,16 @@ For each skill, per `methodology/06-stage4-pressure-test.md`:
 1. Design 5 to 10 test prompts and write them to `test-prompts.json` using `templates/test-prompts.json.template`.
 2. Include at least 3 categories: **should invoke**, **should not invoke (decoy)**, **ambiguous edge case**.
 3. Run locally. **Failures go back to redo stage 2.** No "surface patches."
-4. Once all pass, tell the user: "Done. You can feed this straight into darwin-skill for automatic evolution."
+4. Once all pass, proceed to Stage 5.
+
+### Stage 5: package for Claude upload
+
+Per `methodology/07-stage5-package-for-claude.md`:
+1. Pick a strategy: **per-skill zips** (reader installs skills individually) or **dispatcher pack** (one zip for the whole book, uses progressive disclosure).
+2. For the dispatcher pack, write a single root `SKILL.md` from `templates/DISPATCHER_SKILL.md.template` and rename each Stage-2 sub-skill from `<slug>/SKILL.md` to `skills/<slug>.md`.
+3. Build zips with `templates/pack.py.template` (forward-slash paths, LF line endings, validated YAML frontmatter — all three match Claude's known validation rules).
+4. Run the built-in sanity checks before shipping: exactly one `SKILL.md`, exactly one top-level folder, parseable frontmatter with no unquoted `: ` traps.
+5. Tell the user: "Upload `dist/<book-slug>.zip` to Claude, or feed `test-prompts.json` into darwin-skill for automatic evolution."
 
 ## Quality red lines (violation blocks output)
 

@@ -1,6 +1,6 @@
 # RIA-TV++ methodology overview
 
-This document explains the design of the SOP used by book2skill. It covers "why we do it this way." For the concrete execution steps, read `SKILL.md` and `methodology/01-*` through `06-*`.
+This document explains the design of the SOP used by book2skill. It covers "why we do it this way." For the concrete execution steps, read `SKILL.md` and `methodology/01-*` through `07-*`.
 
 ## Naming
 
@@ -66,6 +66,12 @@ All the extensions in RIA-TV++ (TV, E, B, test-prompts) exist to handle the new 
           ┌───────────────────────┐
           │ Stage 4: pressure     │  test-prompts.json,
           │         test          │  run locally, re-do failures
+          └───────────┬───────────┘
+                      │
+                      ▼
+          ┌───────────────────────┐
+          │ Stage 5: package for  │  dispatcher SKILL.md + zip
+          │         Claude upload │  per-skill or whole-pack
           └───────────────────────┘
                       │
                       ▼

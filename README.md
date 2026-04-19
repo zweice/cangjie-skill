@@ -21,7 +21,7 @@ So cangjie-skill has one clear goal: **distill every book worth distilling**, tu
 
 ## How it works
 
-cangjie-skill uses the **RIA-TV++** pipeline to transform a book from raw text into a set of structured skills. The process has six stages:
+cangjie-skill uses the **RIA-TV++** pipeline to transform a book from raw text into a set of structured skills. The process has seven stages:
 
 1. **Whole-book comprehension (Adler analysis)**: structural, interpretive, critical, and applicability analysis using Mortimer Adler's method, producing `BOOK_OVERVIEW.md`.
 2. **Parallel extraction**: five specialized extractors (frameworks, principles, cases, counter-examples, glossary) run simultaneously to pull candidate units from the source text.
@@ -29,6 +29,7 @@ cangjie-skill uses the **RIA-TV++** pipeline to transform a book from raw text i
 4. **RIA++ construction**: verified content is structured into six dimensions. R (original quote), I (own-words reconstruction), A1 (book cases), A2 (future trigger scenarios), E (executable steps), B (boundaries and blind spots).
 5. **Zettelkasten linking**: dependency, contrast, and composition relationships between skills are identified, producing `INDEX.md` with a reference graph.
 6. **Pressure testing**: test prompts including bait questions are designed for each skill. Failures go back for full reconstruction.
+7. **Packaging for Claude upload**: builds uploadable zips (per-skill or whole-book dispatcher) that satisfy Claude's validation rules (one SKILL.md at the top level, forward-slash paths, LF line endings, parseable YAML frontmatter).
 
 The name RIA-TV++ breaks down as:
 - **RIA**: from Zhao Zhou's (赵周) bookmark method in *That's Enough Reading* (《这样读书就够了》). Reading / Interpretation / Appropriation.

@@ -1,0 +1,169 @@
+"""Package a cangjie-skill book output for Claude upload.
+
+Produces:
+  - Strategy A: one zip per skill, with a top-level <slug>/ folder and SKILL.md inside.
+  - Strategy B: one dispatcher zip containing all sub-skills as skills/<slug>.md files,
+    plus BOOK_OVERVIEW.md, INDEX.md, glossary.md, cases.md as references.
+
+All paths are forward-slash (cross-platform). All text is UTF-8 with LF line endings
+(YAML parsers can fail on CRLF). Sanity checks run before each zip is written.
+
+Adapt by setting BOOK_SLUG, the SKILLS list, and the ROOT_SKILL_MD dispatcher content.
+"""
+import re
+import shutil
+import tempfile
+import zipfile
+from pathlib import Path
+
+# ---------- configure per book ----------
+
+BOOK_SLUG = "{{book-slug}}"  # e.g. "getting-more"
+
+# Every Stage-2 skill slug. Order matters only for readability of the dispatch table.
+SKILLS = [
+    # "<slug-1>",
+    # "<slug-2>",
+]
+
+# Root dispatcher SKILL.md content. Fill in from templates/DISPATCHER_SKILL.md.template.
+# Keep the frontmatter minimal — name + description only. Description must be a plain
+# scalar (no unquoted colons, no block-scalar surprises).
+ROOT_SKILL_MD = """\
+---
+name: {{book-slug}}
+description: {{ plain-scalar description, no colons in the value, ≤ 1024 chars }}
+---
+
+{{ body from templates/DISPATCHER_SKILL.md.template }}
+"""
+
+# ---------- paths ----------
+
+HERE = Path(__file__).parent
+SKILL_DIR = HERE / "skill"     # output of Stages 0–4
+DIST = HERE / "dist"           # where zips go
+DIST.mkdir(exist_ok=True)
+
+# ---------- helpers ----------
+
+def write_lf(path: Path, text: str) -> None:
+    """Write text bytes with explicit LF line endings."""
+    path.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+
+
+def validate_root_yaml(text: str) -> None:
+    """Fail fast on the most common frontmatter mistakes."""
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+    if not m:
+        raise SystemExit("Root SKILL.md missing YAML frontmatter block")
+    fm = m.group(1)
+    for line in fm.split("\n"):
+        if not line or line.startswith((" ", "-")) or ":" not in line:
+            continue
+        k, _, v = line.partition(":")
+        v = v.strip()
+        # Reject unquoted plain scalars containing ": " — YAML reads them as keys.
+        if v and v[0] not in "\"'|>" and ": " in v:
+            raise SystemExit(
+                f"Frontmatter '{k}' has unquoted ': ' which breaks YAML:\n  {line}"
+            )
+
+
+def sanity_check_zip(path: Path) -> None:
+    """Three checks that match Claude.ai's known validation rules."""
+    z = zipfile.ZipFile(path)
+    names = z.namelist()
+
+    # 1. exactly one SKILL.md
+    skill_mds = [n for n in names if n.endswith("/SKILL.md") or n == "SKILL.md"]
+    if len(skill_mds) != 1:
+        raise SystemExit(f"{path.name}: expected 1 SKILL.md, got {len(skill_mds)}")
+
+    # 2. exactly one top-level folder
+    tops = {n.split("/", 1)[0] for n in names if "/" in n}
+    flats = [n for n in names if "/" not in n]
+    if flats:
+        raise SystemExit(f"{path.name}: files at zip root are not allowed: {flats}")
+    if len(tops) != 1:
+        raise SystemExit(f"{path.name}: expected one top-level folder, got {tops}")
+
+    # 3. root SKILL.md has LF line endings + parseable frontmatter
+    raw = z.read(skill_mds[0])
+    if b"\r\n" in raw:
+        raise SystemExit(f"{path.name}: {skill_mds[0]} has CRLF line endings")
+    validate_root_yaml(raw.decode("utf-8"))
+
+
+# ---------- Strategy A: per-skill zips ----------
+
+def write_per_skill_zip(slug: str) -> Path:
+    """Zip <SKILL_DIR>/<slug>/* into dist/<slug>.zip with <slug>/ as top folder."""
+    dst = DIST / f"{slug}.zip"
+    if dst.exists():
+        dst.unlink()
+    src_dir = SKILL_DIR / slug
+    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zf:
+        for p in sorted(src_dir.rglob("*")):
+            if p.is_file():
+                rel = p.relative_to(src_dir).as_posix()
+                zf.write(p, f"{slug}/{rel}")
+    sanity_check_zip(dst)
+    return dst
+
+
+# ---------- Strategy B: dispatcher pack ----------
+
+def build_dispatcher_pack() -> Path:
+    """Stage files into a temp dir, then zip as <BOOK_SLUG>/..."""
+    validate_root_yaml(ROOT_SKILL_MD)
+
+    with tempfile.TemporaryDirectory() as td:
+        stage = Path(td) / BOOK_SLUG
+        (stage / "skills").mkdir(parents=True)
+
+        write_lf(stage / "SKILL.md", ROOT_SKILL_MD)
+
+        # Reference files — re-read and rewrite with LF to be safe.
+        references = [
+            ("BOOK_OVERVIEW.md", "BOOK_OVERVIEW.md"),
+            ("INDEX.md", "INDEX.md"),
+            ("candidates/glossary.md", "glossary.md"),
+            ("candidates/cases.md", "cases.md"),
+        ]
+        for src_rel, dst_name in references:
+            src = SKILL_DIR / src_rel
+            if src.exists():
+                write_lf(stage / dst_name, src.read_text(encoding="utf-8"))
+
+        # Rename each sub-skill SKILL.md → skills/<slug>.md so the pack has
+        # exactly one SKILL.md at the root. Rewrite relative links.
+        for slug in SKILLS:
+            src = SKILL_DIR / slug / "SKILL.md"
+            text = src.read_text(encoding="utf-8")
+            text = re.sub(r"\.\./([a-z0-9-]+)/SKILL\.md", r"./\1.md", text)
+            write_lf(stage / "skills" / f"{slug}.md", text)
+
+        dst = DIST / f"{BOOK_SLUG}.zip"
+        if dst.exists():
+            dst.unlink()
+        with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zf:
+            for p in sorted(stage.rglob("*")):
+                if p.is_file():
+                    arc = p.relative_to(stage.parent).as_posix()
+                    zf.write(p, arc)
+        sanity_check_zip(dst)
+        return dst
+
+
+# ---------- main ----------
+
+if __name__ == "__main__":
+    print("Strategy A — per-skill zips:")
+    for slug in SKILLS:
+        z = write_per_skill_zip(slug)
+        print(f"  {slug:40s} {z.stat().st_size:>8} bytes  ({z})")
+
+    print("\nStrategy B — dispatcher pack:")
+    z = build_dispatcher_pack()
+    print(f"  {z.name:40s} {z.stat().st_size:>8} bytes  ({z})")
